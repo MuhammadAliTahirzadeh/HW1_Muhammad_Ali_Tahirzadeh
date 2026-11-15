@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+scratch/
+data/token_ids*
+data/*.ids.npy
+*.ids.npy
