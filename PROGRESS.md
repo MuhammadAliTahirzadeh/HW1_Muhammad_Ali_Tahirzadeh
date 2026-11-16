@@ -38,7 +38,7 @@
 ## Day 2 progress (2026-11-16)
 - [x] Read the session instructions, checked Git state and existing worker processes, pulled `origin/main`, and reran the existing tests (15 passed before today's work).
 - [x] Implemented `train.py`: deterministic data/token-window RNGs, CUDA-first device selection, AdamW parameter groups, manual gradient clipping, warmup/cosine schedule, 50-batch fixed-seed validation, best model-only checkpoints, required CSV schemas, and isolated `--smoke` outputs.
-- [x] Added tests for schedule values, parameter-group splitting, clipping, data windows, CSV headers/replacement, and all eight fixed configs. Latest suite: 22 passed.
+- [x] Added tests for schedule values, parameter-group splitting, clipping, data windows, CSV headers/replacement, all eight fixed configs, and Windows worker PID detection. Latest suite: 23 passed in 8.76 seconds.
 - [x] Added configs S, M, L, A1–A5 with the specified 3000 steps, 200 warmup steps, 100-step evaluation interval, and fixed A4/A5 choices.
 - [x] Ran the add-one bigram baseline; validation loss was 4.926096497412014 nats/token, and the `bigram` row is in `runs.csv` with 1,048,576 parameters.
 - [x] Smoke-trained four steps on CUDA; the run wrote only to `scratch/`, produced two validation records, and left `logs/` and the main run table unchanged.
@@ -46,10 +46,18 @@
 - [x] Imported tokenizer, model, training, bigram, and queue modules without output or other import-time work.
 - M benchmark: five warm-up steps, then 20 timed optimizer steps with CUDA synchronization; measured **44.638563 steps/sec**.
 - Queue estimate: compute proxy `L*(12*d^2 + 4*T*d)` gives 27,375 M-equivalent optimizer steps, or 10.22 minutes at the measured M rate. Applying 20% for validation forwards and a 2x conservative runtime allowance gives **0.409 hours (about 24.5 minutes)** for all eight runs. This is an extrapolation, not a completed-run duration.
-- [ ] Detached queue launch and PID/log verification are the remaining Day 2 actions.
+- [x] Detached queue launched at 2026-11-16 08:09 +04. Worker PID 13180 is alive; `scratch/run_all.log` grew and records M and S completion followed by L starting.
+- [x] M completed: best validation loss 3.7550557374954225; throughput 173246.86446208862 tokens/sec; log and model-only checkpoint committed.
+- [x] S completed: best validation loss 4.2527269268035885; throughput 344209.69969717646 tokens/sec; log and model-only checkpoint committed.
+- Current `runs.csv` rows: bigram, M, S. L is running; its partial `logs/L.csv` and `ckpt/L.pt` are intentionally uncommitted while that run is in progress.
+- [x] Found and fixed the Windows venv PID mismatch in `tools/run_all.py`; `BUGLOG.md` records the symptom and fix commit `72b3153`.
 
 ## Day 2 commit dates
-- 2026-11-16: four real commits have been pushed so far; continue making at least two commits on each remaining scheduled day.
+- 2026-11-16: 10 real commits after this progress update, all pushed. Day 2 commits: `b1cacfb`, `50638fd`, `d1196f1`, `40ef5a4`, `b188e42`, `72b3153`, `a0f1c03`, `9ca5bf5`, and `2631b50`, plus this update.
+- Overall schedule now has commits on two dates (Day 1: 9; Day 2: 10); make at least two more on each of Days 3–5.
 
 ## Day 2 background runs
-- Queue not yet launched; no active training process at this checkpoint.
+- Active detached queue: PID 13180, currently running L after M and S completed. Keep the computer on, plugged in, and the lid open while it runs.
+
+## Next
+- Day 1 exit criteria are met. Day 2 pipeline and queue launch are complete; in later sessions check this worker, commit only completed run artifacts, and resume at the next unfinished run if needed.
