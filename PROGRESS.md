@@ -34,3 +34,22 @@
 
 ## Next
 - Day 1 exit criteria are met. Continue with only the named Day 2 tasks in the next session; training experiments remain for the scheduled later day.
+
+## Day 2 progress (2026-11-16)
+- [x] Read the session instructions, checked Git state and existing worker processes, pulled `origin/main`, and reran the existing tests (15 passed before today's work).
+- [x] Implemented `train.py`: deterministic data/token-window RNGs, CUDA-first device selection, AdamW parameter groups, manual gradient clipping, warmup/cosine schedule, 50-batch fixed-seed validation, best model-only checkpoints, required CSV schemas, and isolated `--smoke` outputs.
+- [x] Added tests for schedule values, parameter-group splitting, clipping, data windows, CSV headers/replacement, and all eight fixed configs. Latest suite: 22 passed.
+- [x] Added configs S, M, L, A1–A5 with the specified 3000 steps, 200 warmup steps, 100-step evaluation interval, and fixed A4/A5 choices.
+- [x] Ran the add-one bigram baseline; validation loss was 4.926096497412014 nats/token, and the `bigram` row is in `runs.csv` with 1,048,576 parameters.
+- [x] Smoke-trained four steps on CUDA; the run wrote only to `scratch/`, produced two validation records, and left `logs/` and the main run table unchanged.
+- [x] Added `tools/run_all.py` with sequential resume-by-run-id behavior, duplicate-worker refusal, detached Windows launch, PID/log tracking, and Windows execution-state keep-awake request.
+- [x] Imported tokenizer, model, training, bigram, and queue modules without output or other import-time work.
+- M benchmark: five warm-up steps, then 20 timed optimizer steps with CUDA synchronization; measured **44.638563 steps/sec**.
+- Queue estimate: compute proxy `L*(12*d^2 + 4*T*d)` gives 27,375 M-equivalent optimizer steps, or 10.22 minutes at the measured M rate. Applying 20% for validation forwards and a 2x conservative runtime allowance gives **0.409 hours (about 24.5 minutes)** for all eight runs. This is an extrapolation, not a completed-run duration.
+- [ ] Detached queue launch and PID/log verification are the remaining Day 2 actions.
+
+## Day 2 commit dates
+- 2026-11-16: four real commits have been pushed so far; continue making at least two commits on each remaining scheduled day.
+
+## Day 2 background runs
+- Queue not yet launched; no active training process at this checkpoint.
