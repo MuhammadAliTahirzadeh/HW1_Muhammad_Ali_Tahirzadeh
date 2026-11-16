@@ -1,5 +1,7 @@
 import csv
+import json
 import math
+from pathlib import Path
 
 import pytest
 import torch
@@ -74,3 +76,23 @@ def test_random_windows_are_shifted_targets() -> None:
     x, y = _sample_windows(ids, 4, 12, generator, torch.device("cpu"))
     assert x.shape == y.shape == (4, 12)
     assert torch.equal(x[:, 1:], y[:, :-1])
+
+
+def test_all_experiment_configs_match_the_fixed_matrix() -> None:
+    config_dir = Path(__file__).resolve().parents[2] / "configs"
+    expected_names = {"S", "M", "L", "A1", "A2", "A3", "A4", "A5"}
+    paths = {path.stem: path for path in config_dir.glob("*.json")}
+    assert set(paths) == expected_names
+    configs = {name: json.loads(path.read_text(encoding="utf-8")) for name, path in paths.items()}
+    assert all(config["run_id"] == name for name, config in configs.items())
+    assert all(config["max_steps"] == 3000 for config in configs.values())
+    assert all(config["warmup_steps"] == 200 for config in configs.values())
+    assert all(config["eval_interval"] == 100 for config in configs.values())
+    assert (configs["S"]["n_layer"], configs["S"]["n_head"], configs["S"]["n_embd"]) == (2, 2, 64)
+    assert (configs["M"]["n_layer"], configs["M"]["n_head"], configs["M"]["n_embd"]) == (4, 4, 128)
+    assert (configs["L"]["n_layer"], configs["L"]["n_head"], configs["L"]["n_embd"]) == (6, 6, 192)
+    assert configs["A1"]["ablation"] == "no_pos_emb"
+    assert configs["A2"]["ablation"] == "post_ln"
+    assert (configs["A3"]["max_lr"], configs["A3"]["ablation"]) == (0.01, "max_lr_1e-2")
+    assert (configs["A4"]["dropout"], configs["A4"]["ablation"]) == (0.0, "dropout_0.0")
+    assert (configs["A5"]["block_size"], configs["A5"]["ablation"]) == (64, "block_size_64")
