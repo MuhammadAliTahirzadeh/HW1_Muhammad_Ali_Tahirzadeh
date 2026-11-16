@@ -18,6 +18,17 @@ RUN_ORDER = ("M", "S", "L", "A1", "A2", "A3", "A4", "A5")
 def _pid_alive(pid: int) -> bool:
     if pid <= 0:
         return False
+    if os.name == "nt":
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+        kernel32.OpenProcess.restype = ctypes.c_void_p
+        kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+        kernel32.CloseHandle.restype = ctypes.c_int
+        handle = kernel32.OpenProcess(0x1000, False, pid)
+        if handle:
+            kernel32.CloseHandle(handle)
+            return True
+        return ctypes.get_last_error() == 5
     try:
         os.kill(pid, 0)
     except (OSError, ProcessLookupError):
@@ -47,6 +58,7 @@ def _keep_awake(enable: bool) -> None:
 def worker(root: Path) -> int:
     pid_path = root / "scratch" / "run_all.pid"
     pid_path.parent.mkdir(parents=True, exist_ok=True)
+    pid_path.write_text(f"{os.getpid()}\n", encoding="utf-8")
     print(f"Queue worker started: pid={os.getpid()}", flush=True)
     _keep_awake(True)
     try:
@@ -112,24 +124,27 @@ def launch(root: Path, verify_seconds: float = 10.0) -> int:
             stderr=subprocess.STDOUT,
             creationflags=creationflags,
         )
-        pid_path.write_text(f"{process.pid}\n", encoding="utf-8")
 
     time.sleep(verify_seconds)
-    alive = _pid_alive(process.pid)
+    try:
+        worker_pid = int(pid_path.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        worker_pid = -1
+    alive = _pid_alive(worker_pid)
     grew = log_path.exists() and log_path.stat().st_size > size_before_worker
     if not alive or not grew:
         try:
-            if pid_path.exists() and pid_path.read_text(encoding="utf-8").strip() == str(process.pid):
+            if worker_pid > 0 and pid_path.exists() and pid_path.read_text(encoding="utf-8").strip() == str(worker_pid):
                 pid_path.unlink()
         except OSError:
             pass
         lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-30:]
         raise RuntimeError(
-            f"Detached worker verification failed (alive={alive}, log_grew={grew}).\n"
+            f"Detached worker verification failed (worker_pid={worker_pid}, alive={alive}, log_grew={grew}).\n"
             + "\n".join(lines)
         )
-    print(f"Detached queue worker confirmed: pid={process.pid}; log={log_path}; log_grew={grew}")
-    return process.pid
+    print(f"Detached queue worker confirmed: pid={worker_pid}; log={log_path}; log_grew={grew}")
+    return worker_pid
 
 
 def main() -> None:
