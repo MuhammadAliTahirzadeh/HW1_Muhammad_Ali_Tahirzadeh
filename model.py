@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 import torch
@@ -43,21 +44,36 @@ class CausalSelfAttention(nn.Module):
         causal = torch.tril(torch.ones(config.block_size, config.block_size, dtype=torch.bool))
         self.register_buffer("causal_mask", causal, persistent=False)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_key_value: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
         batch, steps, channels = x.shape
         q, k, v = self.qkv(x).split(self.n_embd, dim=2)
         q = q.view(batch, steps, self.n_head, self.head_size).transpose(1, 2)
         k = k.view(batch, steps, self.n_head, self.head_size).transpose(1, 2)
         v = v.view(batch, steps, self.n_head, self.head_size).transpose(1, 2)
 
+        past_steps = 0
+        if past_key_value is not None:
+            past_k, past_v = past_key_value
+            past_steps = past_k.size(2)
+            k = torch.cat((past_k, k), dim=2)
+            v = torch.cat((past_v, v), dim=2)
+
         scores = (q @ k.transpose(-2, -1)) * (self.head_size ** -0.5)
-        allowed = self.causal_mask[:steps, :steps]
+        allowed = self.causal_mask[past_steps : past_steps + steps, : k.size(2)]
         scores = scores.masked_fill(~allowed, float("-inf"))
         weights = F.softmax(scores, dim=-1)
         weights = self.attn_dropout(weights)
         attended = weights @ v
         attended = attended.transpose(1, 2).contiguous().view(batch, steps, channels)
-        return self.proj(attended)
+        output = self.proj(attended)
+        if use_cache:
+            return output, (k, v)
+        return output
 
 
 class FeedForward(nn.Module):
@@ -83,13 +99,25 @@ class GPTBlock(nn.Module):
         self.ffn = FeedForward(config)
         self.post_ln = config.post_ln
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_key_value: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        attention_input = x if self.post_ln else self.attn_norm(x)
+        if use_cache:
+            attention_output, present = self.attn(attention_input, past_key_value, use_cache=True)
+        else:
+            attention_output = self.attn(attention_input, past_key_value, use_cache=False)
+        x = x + attention_output
         if self.post_ln:
-            x = self.attn_norm(x + self.attn(x))
+            x = self.attn_norm(x)
             x = self.ffn_norm(x + self.ffn(x))
         else:
-            x = x + self.attn(self.attn_norm(x))
             x = x + self.ffn(self.ffn_norm(x))
+        if use_cache:
+            return x, present
         return x
 
 
@@ -120,21 +148,42 @@ class GPT(nn.Module):
             nn.init.zeros_(module.bias)
 
     def forward(
-        self, idx: torch.Tensor, targets: torch.Tensor | None = None
-    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        self,
+        idx: torch.Tensor,
+        targets: torch.Tensor | None = None,
+        *,
+        past_key_values: Sequence[tuple[torch.Tensor, torch.Tensor]] | None = None,
+        use_cache: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor | None] | tuple[
+        torch.Tensor, torch.Tensor | None, tuple[tuple[torch.Tensor, torch.Tensor], ...]
+    ]:
         if idx.ndim != 2:
             raise ValueError("idx must have shape [batch, time]")
         batch, steps = idx.shape
-        if steps > self.config.block_size:
+        if past_key_values is not None and not use_cache:
+            raise ValueError("past_key_values requires use_cache=True")
+        if past_key_values is not None and len(past_key_values) != self.config.n_layer:
+            raise ValueError("past_key_values must contain one pair per layer")
+        past_steps = 0 if past_key_values is None else past_key_values[0][0].size(2)
+        if past_key_values is not None:
+            if any(key.size(2) != past_steps or value.size(2) != past_steps for key, value in past_key_values):
+                raise ValueError("all cached keys and values must have the same sequence length")
+        if past_steps + steps > self.config.block_size:
             raise ValueError("sequence length exceeds block_size")
 
         x = self.token_embedding(idx)
         if self.position_embedding is not None:
-            positions = torch.arange(steps, device=idx.device)
+            positions = torch.arange(past_steps, past_steps + steps, device=idx.device)
             x = x + self.position_embedding(positions)[None, :, :]
         x = self.embedding_dropout(x)
-        for block in self.blocks:
-            x = block(x)
+        present_key_values: list[tuple[torch.Tensor, torch.Tensor]] = []
+        for layer_index, block in enumerate(self.blocks):
+            past = None if past_key_values is None else past_key_values[layer_index]
+            if use_cache:
+                x, present = block(x, past, use_cache=True)
+                present_key_values.append(present)
+            else:
+                x = block(x, past, use_cache=False)
         logits = self.lm_head(self.final_norm(x))
 
         loss = None
@@ -142,6 +191,8 @@ class GPT(nn.Module):
             if targets.shape != (batch, steps):
                 raise ValueError("targets must have the same [batch, time] shape as idx")
             loss = F.cross_entropy(logits.reshape(-1, self.config.vocab_size), targets.reshape(-1))
+        if use_cache:
+            return logits, loss, tuple(present_key_values)
         return logits, loss
 
     def num_params(self) -> int:

@@ -18,6 +18,37 @@ def test_shapes_loss_and_context_limit() -> None:
         model(torch.zeros((1, 13), dtype=torch.long))
 
 
+def test_plain_forward_keeps_the_two_item_return() -> None:
+    model = GPT(GPTConfig(vocab_size=32, block_size=8, n_layer=1, n_head=2, n_embd=16))
+    result = model(torch.randint(0, 32, (1, 4)))
+    assert isinstance(result, tuple)
+    assert len(result) == 2
+
+
+@pytest.mark.parametrize("use_pos_emb,post_ln", [(True, False), (False, False), (True, True)])
+def test_cached_step_uses_matching_position_and_attention(
+    use_pos_emb: bool, post_ln: bool
+) -> None:
+    torch.manual_seed(37)
+    config = GPTConfig(
+        vocab_size=32,
+        block_size=8,
+        n_layer=2,
+        n_head=2,
+        n_embd=16,
+        dropout=0.0,
+        use_pos_emb=use_pos_emb,
+        post_ln=post_ln,
+    )
+    model = GPT(config).eval()
+    ids = torch.tensor([[2, 4, 6, 8, 10]])
+    with torch.no_grad():
+        full_logits, _ = model(ids)
+        _, _, cache = model(ids[:, :3], use_cache=True)
+        next_logits, _, _ = model(ids[:, 3:4], past_key_values=cache, use_cache=True)
+    torch.testing.assert_close(next_logits, full_logits[:, 3:4], rtol=1e-5, atol=1e-6)
+
+
 def test_causality() -> None:
     torch.manual_seed(12)
     model = GPT(GPTConfig(vocab_size=40, block_size=10, n_layer=2, n_head=2, n_embd=16, dropout=0.0))
