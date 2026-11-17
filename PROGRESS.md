@@ -63,3 +63,25 @@
 
 ## Next
 - Day 2 exit criteria are met. In later sessions the run queue should be checked from `runs.csv`; all eight configured runs are complete.
+
+## Day 3 progress (2026-11-17)
+- [x] Session start completed: read instructions/progress, pulled `origin/main`, reran existing tests, checked processes and confirmed no active queue or stale PID file. All Day 2 run artifacts were committed and pushed.
+- [x] Added optional per-layer K/V caching to `model.py`; the plain forward call still returns exactly `(logits, loss)`. Cached incremental logits match full-context logits with and without position embeddings and in Post-LN mode.
+- [x] Implemented `generate.py`: greedy argmax, seeded sampling, top-k then renormalized top-p, cache/no-cache modes, validation errors, and previous model-mode restoration.
+- [x] Generation and cache tests cover greedy identity, hand-made top-k/top-p masks, renormalization, invalid inputs, seeded sampling, mode restore, and position offset.
+- [x] M generation benchmark ran one warm-up and five timed repeats per mode with CUDA synchronization. On the NVIDIA GeForce RTX 3050 Laptop GPU: uncached median 0.6150486999977147 s (195.10650132330312 tokens/s), cached median 0.5484561999983271 s (218.7959585475851 tokens/s), ratio 1.121418082245384. Saved to `logs/speedup_M.csv`.
+- [x] Sanity-checked all completed runs: parameter counts match the formula; all 8 logs have 30 finite evaluation rows and final train losses match `runs.csv`; validation curves descend overall and end close to their best values.
+- [x] Best GPT validation loss remains L=3.6752039575576783 versus bigram=4.926096497412014, 25.39% lower.
+- [x] Started `tools/EXPLAIN_GUIDE.md` in Azerbaijani with explanations of tokenizer, model, train, generate, oral-defense questions, and run-backed A1–A5 observations.
+- [x] Final Day 3 test suite: 36 passed in 17.24 seconds. Seven project modules imported without output or import-time work.
+- No new implementation bug was found during Day 3; no new BUGLOG entry was needed.
+
+## Day 3 commit dates
+- 2026-11-17: 5 real commits including this progress update, all pushed: `02b4de9`, `4ab2292`, `e3f4e30`, `190b920`, plus this update.
+- Commit dates currently span Day 1 (9), Day 2 (12), and Day 3 (5). Keep at least two commits on each of Days 4 and 5.
+
+## Day 3 background runs
+- No active queue. The eight-run experiment queue completed on 2026-11-16 at 08:28:16 +04; there is no remaining queue or finish-time estimate.
+
+## Next
+- Day 3 tasks are complete. Continue with only the named Day 4 tasks in the next session.
