@@ -1,0 +1,2 @@
+device_name,uncached_median_seconds,uncached_tokens_per_sec,cached_median_seconds,cached_tokens_per_sec,speedup_ratio
+NVIDIA GeForce RTX 3050 Laptop GPU,0.6150486999977147,195.10650132330312,0.5484561999983271,218.7959585475851,1.121418082245384
