@@ -81,3 +81,66 @@ Matris çəkilərinə decay tətbiq olunur. Bias və LayerNorm-un birölçülü 
 - A5-də block size 64 loss-u M-dən 0.0528 yüksəltdi. Daha qısa context-in əvvəlki mətndən daha az məlumat istifadə etməsi mümkün izahdır, amma bu, müşahidədən çıxarılan ehtimaldır.
 
 Generation speedup ölçümü `logs/speedup_M.csv`-dədir: NVIDIA GeForce RTX 3050 Laptop GPU-da greedy cache-li variantın token/s sürəti cache-siz variantdan 1.1214 dəfə yüksək oldu.
+
+## Day 4 hesabat və analiz faylları
+
+### `bigram.py`
+
+- Baseline modeli iki qonşu token ID-sinin train hissəsində neçə dəfə gəldiyini sayır. Add-one smoothing sıfır saylı cütlərə də ehtimal verir.
+- Model validation token ardıcıllığında növbəti token ehtimalının orta mənfi log ehtimalını nats/token ilə hesablayır.
+- Cədvəldə parametr sayı 1024 x 1024 say cədvəlinin ölçüsüdür; GPT çəkiləri ilə eyni öyrənmə üsulu deyil.
+
+### `tools/train_tokenizer.py`
+
+- Skript `data/input.txt` faylını UTF-8 kimi oxuyur, simvol sayına görə ilk 90% hissəni götürür və BPE tokenizer-i yalnız həmin hissədə öyrədir.
+- Vocab ölçüsü 1024 olduğuna görə 768 merge gözləyir; nəticəni `tokenizer.json`-a yazır. Import zamanı işləməməsi üçün əsas əməliyyat `main()` daxilindədir.
+
+### `tools/run_all.py`
+
+- Queue M, S, L, A1-A5 sırası ilə işləyir; `runs.csv`-də artıq bitmiş ID-ləri ötürür.
+- Worker-in öz PID-sini fayla yazır, çıxışını scratch loguna yönəldir və Windows-da system-required execution state istəyir. Aktiv ikinci queue varsa yenisini açmır.
+- Bu maşında queue artıq tamamlanıb; həmin skript Day 4-də yenidən başladılmayıb.
+
+### `tools/speedup.py`
+
+- M konfiqurasiyasını və best checkpoint-i yükləyir, training hissəsindən 8 tokenlik prompt seçir və greedy rejimdə 120 token yaradır.
+- Hər rejim üçün isinmə generation-u, sonra 5 təkrarın median vaxtını ölçür; CUDA seçilibsə ölçmədən əvvəl və sonra synchronize edir.
+- Nəticəni `logs/speedup_M.csv`-ə yazır. Faktiki RTX 3050 ölçümündə cache 1.1214x speedup verdi.
+
+### `configs/`, `runs.csv`, `logs/` və `ckpt/`
+
+- Hər JSON konfiqurasiyası bir run ID və onun arxitektura/təlim seçimlərini müəyyən edir. A1-A5 yalnız qeyd edilmiş bir ablation parametrində M-dən fərqlənir.
+- `runs.csv` hər bitmiş run üçün yekun nəticəni saxlayır. `logs/<run_id>.csv` isə eval aralıqlarındakı train/validation loss və learning rate-i göstərir; ən yaxşı checkpoint validation loss-a əsasən seçilir.
+- `ckpt/<run_id>.pt` modelin yalnız `state_dict` çəkiləridir. Optimizer vəziyyəti və təlim məlumatı checkpoint-ə daxil deyil.
+- `runs.csv`-də bigram üçün train loss və throughput tətbiq olunmadığından boş saxlanıb. Onları sıfır kimi yozmaq olmaz.
+
+### `tools/make_figures.py`
+
+- Skript `runs.csv` və hər GPT run-ının `logs/<run_id>.csv` faylını oxuyur; training və ya modelə toxunmur.
+- `figures/validation_loss_curves.png` bütün səkkiz GPT run-ının validation əyrilərini göstərir. Bigram üçün yalnız bir qiymət olduğuna görə onu dashed üfüqi xətt kimi göstərir, training əyrisi kimi təqdim etmir.
+- `figures/size_vs_validation_loss.png` yalnız S, M, L modellərini parametr sayına qarşı müqayisə edir; parametr oxu log miqyasındadır.
+
+### `tools/make_samples.py` və `samples.txt`
+
+- Skript L konfiqurasiyasını, `tokenizer.json`-ı və `ckpt/L.pt` best-checkpoint-ini yükləyir.
+- Prompt yalnız bir newline tokenidir. Skript bunun həqiqətən bir ID olduğunu yoxlayır; sonra hər seed üçün temperature 0.8, KV cache və 120 yeni token ilə nümunə yaradır.
+- Nümunələr seed 1, 2, 3 üçün `samples.txt`-dədir. R4-də qeyd olunan `shortlers`, `arriage`, `breckle`, `crove`, `acceeming`, `repliction` sözləri həmin fayldakı real çıxışlardır.
+
+### `tools/build_report.py`, `tools/report_text.md` və `tools/facts.json`
+
+- `report_text.md` hesabatın mətnini saxlayır. Dinamik nəticə yerləri `runs.csv`, training logları, config-lər, tokenizer, giriş mətni, speedup logu, BUGLOG və git tarixçəsindən proqramla doldurulur.
+- Builder əvvəlcə hər run ID, config, log başlığı, loss, parametr sayı və speedup sətrini yoxlayır. Parametr düsturu fərqli nəticə versə, build dayanır. A3 üçün sonlu loss-ları saxlayır; onu nəticə cədvəlindən çıxarmır.
+- `facts.json` əsas rəqəmləri, L/A3/M ən yaxşı log addımlarını, validation bytes/token-i, ilk merge-lərin byte repr-ini, speedup cihazını və git hash-lərini saxlayır. Beləliklə hesabat rəqəmləri sonradan mənbəyə qədər izlənə bilir.
+- PDF builder adı ilk mətn sətri kimi yoxlayır, appendix səhifəsini tapıb əsas mətnin dörd səhifədən çox olmadığını təsdiqləyir. Specification notes ayrıca appendix-dədir.
+
+## A1-A5 nəticələrini şifahi izah etmək
+
+Bu cədvəldə fərq M validation loss-dan hesablanıb; bütün rəqəmlər `runs.csv`-dəki best validation loss-dur.
+
+- **A1 - mövqe embedding-i yoxdur:** 3.9222, M-dən +0.1671. Model ardıcıllıqdakı mövqeyi ayrıca öyrənmir; yaxın tokenlərdən yaranan qaydanı ayırmaq çətinləşə bilər.
+- **A2 - Post-LN:** 3.8090, M-dən +0.0540. Bu run-da Pre-LN daha aşağı loss verdi. Fərq tək seed və eyni təlim protokolu ilə müşahidə olunub; ümumi qayda kimi təqdim etmirəm.
+- **A3 - max learning rate 0.01:** 3.7548, M-dən 0.0003 aşağı; logdakı loss-lar sonludur. On qat yüksək rate-in burada divergence yaratmaması maraqlıdır, amma validation üzrə ayrıca tuning etməmişəm və bir seed üstünlüyü sübut etmir.
+- **A4 - dropout 0:** 3.7817, M-dən +0.0267. M-dəki dropout-un bu split və seed üçün bir qədər regularization verməsi ilə uyğun gəlir; bu yalnız mümkün izahdır.
+- **A5 - block size 64:** 3.8078, M-dən +0.0528. Qısa context hər pəncərədə daha az əvvəlki mətn göstərir; bu, daha zəif nəticəyə mümkün səbəbdir. Eyni zamanda run-ın parametr sayı və token throughput-u da fərqlidir.
+
+Əsas müdafiə qaydası: bu nəticələr tək seed ilə aparılan faktiki müqayisələrdir. Loss fərqlərini göstərə bilərəm, amma seed-lər təkrarlanmadan bu dəyişiklikləri ümumiləşdirilmiş səbəb-nəticə kimi deməməliyəm.
