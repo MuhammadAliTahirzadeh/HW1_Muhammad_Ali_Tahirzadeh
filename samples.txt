@@ -1,0 +1,39 @@
+Run L best-checkpoint samples
+Prompt: one newline token; 120 new tokens; temperature 0.8; KV cache enabled.
+Checkpoint: ckpt/L.pt; device: NVIDIA GeForce RTX 3050 Laptop GPU.
+
+--- Seed 1 ---
+
+Before the prisoner; 'twas mought one, she says for
+fortunes to be like a shortlers a man that makes he
+solemn to this father live a gentleman, one of corse; which
+called man; there're you say your kindlys.
+
+LUCIO:
+Yes, as he is a merry man: let him most arriage
+could try him; and choose he knew
+
+--- Seed 2 ---
+
+withinfection. Do you to the remedy. Do you go to,
+I see your nature, you shall not crown your reasons.
+My breckle soul; for whose daughter bed sons,
+He hath wed you gees but on't.
+
+CLAUDIO:
+Go you must nature inth, and not stand;
+Let me down with a patience to crove me my beardth,
+The care of Pa
+
+--- Seed 3 ---
+
+Unfull of your acceeming.
+
+BRUTUS:
+But is your when you born silent
+To all the people: for him please you
+Welcome you and to him as ly. Do mere,
+you, the resolution of this homely house
+To the repliction of my life, who lies
+My stnow had on his brother's pleasant on,
+God keep my daughter: therefore I do think it
