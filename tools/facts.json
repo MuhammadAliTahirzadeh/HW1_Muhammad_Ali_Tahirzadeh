@@ -1,0 +1,479 @@
+{
+  "source_files": [
+    "runs.csv",
+    "logs/*.csv",
+    "configs/*.json",
+    "tokenizer.json",
+    "data/input.txt",
+    "samples.txt",
+    "BUGLOG.md",
+    "git log"
+  ],
+  "run_results": {
+    "bigram": {
+      "params": 1048576,
+      "best_val_loss": 4.926096497412014,
+      "final_train_loss": null,
+      "tokens_per_sec": null,
+      "wall_time_min": null
+    },
+    "S": {
+      "params": 172672,
+      "best_val_loss": 4.2527269268035885,
+      "final_train_loss": 4.127257165908813,
+      "tokens_per_sec": 344209.69969717646,
+      "wall_time_min": 0.678162119999979
+    },
+    "M": {
+      "params": 936192,
+      "best_val_loss": 3.7550557374954225,
+      "final_train_loss": 3.3971173095703127,
+      "tokens_per_sec": 173246.86446208862,
+      "wall_time_min": 1.387995831666558
+    },
+    "L": {
+      "params": 2880384,
+      "best_val_loss": 3.6752039575576783,
+      "final_train_loss": 2.816327221393585,
+      "tokens_per_sec": 72679.48639507932,
+      "wall_time_min": 3.2796896100000597
+    },
+    "A1": {
+      "params": 919808,
+      "best_val_loss": 3.9221668004989625,
+      "final_train_loss": 3.579675350189209,
+      "tokens_per_sec": 86485.42008868467,
+      "wall_time_min": 2.7151642733333574
+    },
+    "A2": {
+      "params": 936192,
+      "best_val_loss": 3.809013648033142,
+      "final_train_loss": 3.4933637976646423,
+      "tokens_per_sec": 97041.23815668494,
+      "wall_time_min": 2.4139502683334286
+    },
+    "A3": {
+      "params": 936192,
+      "best_val_loss": 3.754763779640198,
+      "final_train_loss": 3.342364010810852,
+      "tokens_per_sec": 96976.97942648872,
+      "wall_time_min": 2.408462730000004
+    },
+    "A4": {
+      "params": 936192,
+      "best_val_loss": 3.7817392444610594,
+      "final_train_loss": 2.8382138872146605,
+      "tokens_per_sec": 95891.90143383734,
+      "wall_time_min": 2.441606106666586
+    },
+    "A5": {
+      "params": 928000,
+      "best_val_loss": 3.807840657234192,
+      "final_train_loss": 3.5533413672447205,
+      "tokens_per_sec": 45821.525198130046,
+      "wall_time_min": 2.54455307333313
+    }
+  },
+  "best_val_losses": {
+    "bigram": 4.926096497412014,
+    "S": 4.2527269268035885,
+    "M": 3.7550557374954225,
+    "L": 3.6752039575576783,
+    "A1": 3.9221668004989625,
+    "A2": 3.809013648033142,
+    "A3": 3.754763779640198,
+    "A4": 3.7817392444610594,
+    "A5": 3.807840657234192
+  },
+  "log_facts": {
+    "S": {
+      "best_step": 2900,
+      "best_val_loss": 4.2527269268035885,
+      "final_step": 3000,
+      "final_train_loss": 4.127257165908813,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "M": {
+      "best_step": 2900,
+      "best_val_loss": 3.7550557374954225,
+      "final_step": 3000,
+      "final_train_loss": 3.3971173095703127,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "L": {
+      "best_step": 2700,
+      "best_val_loss": 3.6752039575576783,
+      "final_step": 3000,
+      "final_train_loss": 2.816327221393585,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "A1": {
+      "best_step": 2900,
+      "best_val_loss": 3.9221668004989625,
+      "final_step": 3000,
+      "final_train_loss": 3.579675350189209,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "A2": {
+      "best_step": 2900,
+      "best_val_loss": 3.809013648033142,
+      "final_step": 3000,
+      "final_train_loss": 3.4933637976646423,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "A3": {
+      "best_step": 2900,
+      "best_val_loss": 3.754763779640198,
+      "final_step": 3000,
+      "final_train_loss": 3.342364010810852,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "A4": {
+      "best_step": 2400,
+      "best_val_loss": 3.7817392444610594,
+      "final_step": 3000,
+      "final_train_loss": 2.8382138872146605,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    },
+    "A5": {
+      "best_step": 2800,
+      "best_val_loss": 3.807840657234192,
+      "final_step": 3000,
+      "final_train_loss": 3.5533413672447205,
+      "evaluation_rows": 30,
+      "finite_validation_rows": 30
+    }
+  },
+  "parameter_checks": {
+    "S": {
+      "formula_params": 172672,
+      "recorded_params": 172672,
+      "matches": true
+    },
+    "M": {
+      "formula_params": 936192,
+      "recorded_params": 936192,
+      "matches": true
+    },
+    "L": {
+      "formula_params": 2880384,
+      "recorded_params": 2880384,
+      "matches": true
+    },
+    "A1": {
+      "formula_params": 919808,
+      "recorded_params": 919808,
+      "matches": true
+    },
+    "A2": {
+      "formula_params": 936192,
+      "recorded_params": 936192,
+      "matches": true
+    },
+    "A3": {
+      "formula_params": 936192,
+      "recorded_params": 936192,
+      "matches": true
+    },
+    "A4": {
+      "formula_params": 936192,
+      "recorded_params": 936192,
+      "matches": true
+    },
+    "A5": {
+      "formula_params": 928000,
+      "recorded_params": 928000,
+      "matches": true
+    }
+  },
+  "integrity": {
+    "config_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "L",
+      "M",
+      "S"
+    ],
+    "run_ids": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "L",
+      "M",
+      "S",
+      "bigram"
+    ],
+    "missing_logs": [],
+    "all_configs_have_logs": true,
+    "a3_kept": true
+  },
+  "validation_token_stats": {
+    "validation_utf8_bytes": 111540,
+    "validation_token_count": 46683,
+    "bytes_per_token": 2.3893065998329157
+  },
+  "first_ten_merges": [
+    {
+      "rank": 1,
+      "pair": [
+        101,
+        32
+      ],
+      "bytes_repr": "b'e '"
+    },
+    {
+      "rank": 2,
+      "pair": [
+        116,
+        104
+      ],
+      "bytes_repr": "b'th'"
+    },
+    {
+      "rank": 3,
+      "pair": [
+        116,
+        32
+      ],
+      "bytes_repr": "b't '"
+    },
+    {
+      "rank": 4,
+      "pair": [
+        115,
+        32
+      ],
+      "bytes_repr": "b's '"
+    },
+    {
+      "rank": 5,
+      "pair": [
+        100,
+        32
+      ],
+      "bytes_repr": "b'd '"
+    },
+    {
+      "rank": 6,
+      "pair": [
+        44,
+        32
+      ],
+      "bytes_repr": "b', '"
+    },
+    {
+      "rank": 7,
+      "pair": [
+        111,
+        117
+      ],
+      "bytes_repr": "b'ou'"
+    },
+    {
+      "rank": 8,
+      "pair": [
+        101,
+        114
+      ],
+      "bytes_repr": "b'er'"
+    },
+    {
+      "rank": 9,
+      "pair": [
+        105,
+        110
+      ],
+      "bytes_repr": "b'in'"
+    },
+    {
+      "rank": 10,
+      "pair": [
+        121,
+        32
+      ],
+      "bytes_repr": "b'y '"
+    }
+  ],
+  "sample_generation": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "count": 3
+  },
+  "speedup": {
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "uncached_median_seconds": 0.6150486999977147,
+    "uncached_tokens_per_sec": 195.10650132330312,
+    "cached_median_seconds": 0.5484561999983271,
+    "cached_tokens_per_sec": 218.7959585475851,
+    "speedup_ratio": 1.121418082245384
+  },
+  "a3_to_m_learning_rate_ratio": 10.0,
+  "r1_fix_commit": "72b3153",
+  "commit_hashes": [
+    {
+      "hash": "14423fe4f3d156435a1a13de2e33d55bc92c67f4",
+      "date": "2026-11-18T04:00:19+04:00",
+      "subject": "Create experiment figures and L samples"
+    },
+    {
+      "hash": "7f79dccda5131e80734820fd4db85acc70ad71b0",
+      "date": "2026-11-17T05:44:39+04:00",
+      "subject": "Record Day 3 generation and run checks"
+    },
+    {
+      "hash": "190b92071ab438ed2f09cf7e8b1327a84e722785",
+      "date": "2026-11-17T05:43:06+04:00",
+      "subject": "Start Azerbaijani code defense guide"
+    },
+    {
+      "hash": "e3f4e30d08cd9be9d97feb23544976b5c7698810",
+      "date": "2026-11-17T05:40:45+04:00",
+      "subject": "Benchmark cached M generation speed"
+    },
+    {
+      "hash": "4ab2292fdb0a25416947aab29eb11880e03e7719",
+      "date": "2026-11-17T05:39:00+04:00",
+      "subject": "Implement seeded autoregressive generation and filtering"
+    },
+    {
+      "hash": "02b4de9794bbd0cb2171426c12f52a4f756e34ac",
+      "date": "2026-11-17T05:38:49+04:00",
+      "subject": "Add incremental key value caching to GPT"
+    },
+    {
+      "hash": "79e97b13cb6f35c95d2fe40c808b3e5f7ac2afd1",
+      "date": "2026-11-16T08:31:05+04:00",
+      "subject": "Record completed Day 2 experiment queue"
+    },
+    {
+      "hash": "163f6c1bfd8cfae6e92252282b20e32e105aad7c",
+      "date": "2026-11-16T08:30:04+04:00",
+      "subject": "Save completed L and ablation run artifacts"
+    },
+    {
+      "hash": "474a94329ab406ff997e179245ecfd597a813638",
+      "date": "2026-11-16T08:14:42+04:00",
+      "subject": "Record Day 2 queue status and completed runs"
+    },
+    {
+      "hash": "2631b5094b46e1f8407e5e4d2b585d372b4c8da1",
+      "date": "2026-11-16T08:13:12+04:00",
+      "subject": "Save completed S run artifacts"
+    },
+    {
+      "hash": "9ca5bf551ac4e5051e9b12c11b60faf1500372e7",
+      "date": "2026-11-16T08:12:45+04:00",
+      "subject": "Save completed M run artifacts"
+    },
+    {
+      "hash": "a0f1c0388c02e8a40beaa955c948fc3c02a185a7",
+      "date": "2026-11-16T08:12:35+04:00",
+      "subject": "Document the Windows queue PID fix"
+    },
+    {
+      "hash": "72b3153277e20da9d977ee20a8939fb852b00655",
+      "date": "2026-11-16T08:12:22+04:00",
+      "subject": "Track the actual detached worker process on Windows"
+    },
+    {
+      "hash": "b188e4230d833695939d1e372a471c163e1d6f16",
+      "date": "2026-11-16T08:09:10+04:00",
+      "subject": "Record Day 2 training validation and runtime estimate"
+    },
+    {
+      "hash": "40ef5a448784c387f10a5af839ac5d789a1b758e",
+      "date": "2026-11-16T08:05:25+04:00",
+      "subject": "Add detached sleep-resistant experiment queue"
+    },
+    {
+      "hash": "d1196f173c583502b3f5c06b3f684a3f886917de",
+      "date": "2026-11-16T08:05:03+04:00",
+      "subject": "Run add-one bigram validation baseline"
+    },
+    {
+      "hash": "50638fde1f0f24144c606f7ca4fb254b33abe07e",
+      "date": "2026-11-16T08:04:23+04:00",
+      "subject": "Add the fixed eight-run experiment matrix"
+    },
+    {
+      "hash": "b1cacfb12cfc695f9b595f16c6633a84d0a2a0d1",
+      "date": "2026-11-16T08:03:39+04:00",
+      "subject": "Implement reproducible GPT training pipeline"
+    },
+    {
+      "hash": "7788780d67f8b7915ade8cf45f9f012d1cd0177b",
+      "date": "2026-11-15T16:07:07+04:00",
+      "subject": "Record Day 1 bootstrap and verification results"
+    },
+    {
+      "hash": "c5c7db238aa65619157aacb4eff8023e5114db5d",
+      "date": "2026-11-15T16:05:03+04:00",
+      "subject": "Train tokenizer on the training character split"
+    },
+    {
+      "hash": "342146e87eb30bc2420281850602cd584f5bc7d5",
+      "date": "2026-11-15T16:02:40+04:00",
+      "subject": "Correct model loss and source scan tests"
+    },
+    {
+      "hash": "ad3268970c30425dc78c50e2cc75937a5f0a9557",
+      "date": "2026-11-15T15:58:38+04:00",
+      "subject": "Test GPT behavior and parameter counts"
+    },
+    {
+      "hash": "c84efaf06deb49d651417767fbe5129cf986409f",
+      "date": "2026-11-15T15:57:11+04:00",
+      "subject": "Add reference and round-trip tests for BPE"
+    },
+    {
+      "hash": "92af7db2504e87f14fc90e7d743becfc8b4ebb97",
+      "date": "2026-11-15T15:55:43+04:00",
+      "subject": "Implement GPT model with manual causal attention"
+    },
+    {
+      "hash": "5ee463cd8c3ebed67a6553b08b4c6974a1e66308",
+      "date": "2026-11-15T15:53:13+04:00",
+      "subject": "Implement deterministic byte-level BPE tokenizer"
+    },
+    {
+      "hash": "54ac5fc4109568ff3c7b2f4088098abab5ccc2d9",
+      "date": "2026-11-15T15:50:14+04:00",
+      "subject": "Restore complete master instructions in repository"
+    },
+    {
+      "hash": "c9d26ba9b73a1106d893a563956a984abb08730a",
+      "date": "2026-11-15T15:49:33+04:00",
+      "subject": "Initialize assignment workspace and record Day 1 plan"
+    }
+  ],
+  "buglog": {
+    "entries": [
+      "Setup defect: the initial scaffold commit contained a five-character `AGENTS.md` instead of the marked instructions. How found: a file-size check immediately after the commit. Fix commit: `54ac5fc`.",
+      "Test defect: the first model test run measured loss with each input token also used as its target, so weight tying made the result 6.5988 instead of the expected near-uniform value; the source scanner also included one whole banned word as a string fragment. How found: the first pytest run had two failures. Fix commit: `342146e` uses offset targets and splits that scanner spelling across fragments. The model implementation itself was not changed for this issue.",
+      "Queue PID bug: on Windows, the venv launcher PID written by the parent differed from the actual worker PID, and `os.kill(pid, 0)` did not reliably recognize the live child. How found: inspecting the detached process tree after launch. Fix commit: `72b3153` makes the worker write its own PID and checks Windows processes with `OpenProcess`/`CloseHandle`; the active worker's PID file was corrected so its original cleanup path can remove it."
+    ],
+    "full_text": "# Bug log\n\n- Setup defect: the initial scaffold commit contained a five-character `AGENTS.md` instead of the marked instructions. How found: a file-size check immediately after the commit. Fix commit: `54ac5fc`.\n- Test defect: the first model test run measured loss with each input token also used as its target, so weight tying made the result 6.5988 instead of the expected near-uniform value; the source scanner also included one whole banned word as a string fragment. How found: the first pytest run had two failures. Fix commit: `342146e` uses offset targets and splits that scanner spelling across fragments. The model implementation itself was not changed for this issue.\n- Queue PID bug: on Windows, the venv launcher PID written by the parent differed from the actual worker PID, and `os.kill(pid, 0)` did not reliably recognize the live child. How found: inspecting the detached process tree after launch. Fix commit: `72b3153` makes the worker write its own PID and checks Windows processes with `OpenProcess`/`CloseHandle`; the active worker's PID file was corrected so its original cleanup path can remove it.\n"
+  },
+  "best_gpt_run": "L",
+  "gpt_improvement_over_bigram_pct": 25.39317978264347,
+  "report": {
+    "page_count": 4,
+    "main_pages": 3,
+    "first_line": "Muhammad Ali Tahirzadeh"
+  }
+}
