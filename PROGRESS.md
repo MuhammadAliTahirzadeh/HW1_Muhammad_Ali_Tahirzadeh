@@ -85,3 +85,22 @@
 
 ## Next
 - Day 3 tasks are complete. Continue with only the named Day 4 tasks in the next session.
+
+## Day 4 progress (2026-11-18)
+- [x] Session start: read AGENTS.md and PROGRESS.md, checked `git status` and recent history, confirmed the branch was up to date with origin, and reran the current suite: 36 passed in 12.86 seconds.
+- [x] Checked the queue: no worker or PID file is active. The eight-run queue finished on Day 2; all eight configs have a matching log and a row in `runs.csv`, alongside the bigram baseline. Each GPT log has 30 evaluation rows. A3 is retained; its recorded validation losses are finite.
+- [x] Rechecked parameter counts against the model formula for S, M, L, and A1-A5; all match.
+- [x] Added `tools/make_figures.py` and created both requested plots in `figures/`. The validation plot includes all eight GPT runs and marks bigram as a single-value reference line.
+- [x] Generated `samples.txt` from the best L checkpoint using the newline prompt, temperature 0.8, seeds 1-3, and 120 new tokens per sample.
+- [x] Created `tools/facts.json` from run tables, logs, configs, tokenizer, validation text, speedup log, BUGLOG, and git history. Validation averages 2.3893065998329157 UTF-8 bytes per token; best GPT is L at 3.6752039575576783 versus bigram at 4.926096497412014.
+- [x] Wrote `tools/report_text.md` and `tools/build_report.py`; built `report.pdf`. Programmatic checks confirm Muhammad Ali Tahirzadeh is the first text line, the main report is 3 pages, and the specification-notes appendix brings the PDF to 4 pages. Rendered and visually inspected all pages.
+- [x] Completed the Azerbaijani defense guide with the Day 4 analysis, sample-generation, reporting, and A1-A5 explanations tied to the recorded runs.
+- [x] Made three content commits after 04:00 Asia/Baku and pushed each one: `14423fe` (figures and samples, 04:00:19 +04), `d25d8f3` (report and facts, 04:00:52 +04), and `40689bb` (guide and BUGLOG fixes, 04:01:44 +04). This final progress/facts update is the fourth real Day 4 commit; all four commits are pushed to origin/main.
+- [x] Day 4 work is complete and the finished report/facts now include the Day 4 BUGLOG entries and commit history through `40689bb`.
+
+## Day 4 background runs
+- None. The experiment queue is complete; no training or generation process remains active.
+
+## Day 4 commit dates
+- 2026-11-18: four real commits (three content commits above, plus this final progress update); all were pushed to origin/main.
+- The history now contains commits on four distinct dates (Day 1 through Day 4); Day 5 remains necessary for the required fifth date.

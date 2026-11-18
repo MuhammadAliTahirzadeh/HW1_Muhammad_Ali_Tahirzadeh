@@ -326,6 +326,11 @@
   "r1_fix_commit": "72b3153",
   "commit_hashes": [
     {
+      "hash": "40689bbab87c3a9deb3980b603ee929f8f7eb15b",
+      "date": "2026-11-18T04:01:44+04:00",
+      "subject": "Complete Day 4 guide and record tooling fixes"
+    },
+    {
       "hash": "d25d8f3a1668969ce9b26cbee67c4943734c9f55",
       "date": "2026-11-18T04:00:52+04:00",
       "subject": "Build traceable Day 4 report"
