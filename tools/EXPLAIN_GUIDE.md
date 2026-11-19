@@ -144,3 +144,22 @@ Bu cədvəldə fərq M validation loss-dan hesablanıb; bütün rəqəmlər `run
 - **A5 - block size 64:** 3.8078, M-dən +0.0528. Qısa context hər pəncərədə daha az əvvəlki mətn göstərir; bu, daha zəif nəticəyə mümkün səbəbdir. Eyni zamanda run-ın parametr sayı və token throughput-u da fərqlidir.
 
 Əsas müdafiə qaydası: bu nəticələr tək seed ilə aparılan faktiki müqayisələrdir. Loss fərqlərini göstərə bilərəm, amma seed-lər təkrarlanmadan bu dəyişiklikləri ümumiləşdirilmiş səbəb-nəticə kimi deməməliyəm.
+
+## Day 5 hand-off faylları
+
+### `tools/package.py`
+
+- Paketləmədən əvvəl run-ları, config və log uyğunluğunu, hesabatı, import səssizliyini və source scan-i yoxlayır.
+- Git ağacı təmiz olmalı, tarixçədə ən azı 10 commit və 5 fərqli real tarix olmalıdır. Qısa tarixçəyə açıq razılıq bayrağı verilərsə, script çatışmazlığı səsli qeyd edir və `git_log.txt`-ə real git çıxışını qoyur.
+- Zip-ə yalnız tapşırıqda göstərilən submission fayllarını və qovluqlarını əlavə edir; data, checkpoint və tooling arxivə düşmür.
+
+### `tools/make_email_text.py`
+
+- Ən yaxşı GPT və bigram loss rəqəmlərini `runs.csv`-dən oxuyur, e-mail gövdəsini və URL-encoded Gmail compose linkini qurur.
+- Mətnin `FINAL_STEPS.md` daxilindəki versiyası ilə eyni olduğunu yoxlayıb parent qovluqda plain-text fayl yaradır. Yalnız fayl və link hazırlayır; heç bir mesaj göndərmir.
+
+### `ai_disclosure.md`, `FINAL_STEPS.md` və `DEFINITION_OF_DONE.md`
+
+- Disclosure hər A-F hissəsi üçün Codex-in kod yaratma rolunu və mənim özüm etdiyim, söhbət tarixçəsi ilə əsaslandırıla bilən işi ayırır. Burada kodu özüm yazdığımı və ya yoxladığımı iddia etmirəm.
+- Son addımlar faylı hesabatı və disclosure-u oxumağı, oral müdafiə bələdçisinə baxmağı və e-maili özüm göndərib zip-i əlavə etməyi xatırladır.
+- Done hesabatı tapşırığın checkbox-larını nəticə və yoxlama ilə qeyd edir; yalnız faktiki tamamlanan maddələr işarələnir.
