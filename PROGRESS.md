@@ -123,3 +123,9 @@
 ## Day 5 commit dates
 - 2026-11-19: two real commits, including this final progress/DoD update; both are pushed to origin/main.
 - The repository now has commit activity on five distinct dates, Day 1 through Day 5.
+
+## README polish (2026-11-19)
+- [x] Replaced the starter README with a project overview, implementation summary, measured results, benchmark, setup/run commands, repository map, and embedded figures.
+- [x] Cross-checked displayed run values against `runs.csv` and generation throughput against `logs/speedup_M.csv`.
+- [x] `git diff --check` passed. This was a documentation-only update; no code or experiment outputs changed, and the test suite was not rerun.
+- No training or other background process is active.
