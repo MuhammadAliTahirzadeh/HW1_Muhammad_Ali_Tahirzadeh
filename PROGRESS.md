@@ -109,10 +109,17 @@
 - [x] Session start: read AGENTS.md and PROGRESS.md, confirmed `main` was clean and up to date with `origin/main`, checked recent history and background processes, and verified GitHub CLI authentication.
 - [x] Current test suite: 36 passed in 48.83 seconds. No training queue is active; all eight configured runs and the bigram baseline are already complete.
 - [x] Rebuilt `report.pdf` from the current data. The builder verified the nine run rows, all eight config/log pairs, parameter formulas, and logged best/final losses. The PDF has 4 pages total, 3 main pages, and Muhammad Ali Tahirzadeh is the first text line; all pages were rendered and visually inspected.
-- [x] Rechecked the report values and refreshed `tools/facts.json`, including commit history through the latest Day 4 commit.
+- [x] Rechecked the report values and refreshed `tools/facts.json`, including commit history through the first Day 5 commit `e79db7e`.
 - [x] Created `ai_disclosure.md` with one code-generation label for each PDF part A-F and only actions supported by the provided work history.
 - [x] Added `tools/package.py` and `tools/make_email_text.py`; wrote `FINAL_STEPS.md` with the matching email text and Gmail compose link. Added explanations of the hand-off files to the defense guide.
-- [ ] Commit and push the source and hand-off files, run the package check on a clean tree, extract the zip to a temporary directory and verify its exact layout, create the parent-folder email text file, then complete the Definition of Done report and push the final update.
+- [x] Committed and pushed the source and hand-off files in `e79db7e` (2026-11-19 07:47:56 +04). The worktree was clean when `tools/package.py` ran; it passed with 31 commits on 5 dates and no short-history override.
+- [x] Built `C:\Users\Hp\hw1\HW1_Muhammad_Ali_Tahirzadeh.zip`; extracted it under a temporary directory in `scratch/` and verified the exact top-level layout, 8 configs, 9 logs, and 28 files.
+- [x] Created `C:\Users\Hp\hw1\HW1_Muhammad_Ali_Tahirzadeh_email.txt` after the package and extraction checks. Its email content matches `FINAL_STEPS.md`; no message was sent and no `.eml` was created.
+- [x] Wrote `DEFINITION_OF_DONE.md` with evidence for all 15 required items. This final progress/DoD update is the second real Day 5 commit and is pushed with the rest of today's work.
 
 ## Day 5 background runs
 - None. The experiment queue completed on Day 2 and no training or generation process is active.
+
+## Day 5 commit dates
+- 2026-11-19: two real commits, including this final progress/DoD update; both are pushed to origin/main.
+- The repository now has commit activity on five distinct dates, Day 1 through Day 5.
